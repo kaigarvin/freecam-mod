@@ -177,7 +177,7 @@ public final class FreecamConfigScreen extends OptionsSubScreen {
 				(caption, current) -> current ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF,
 				OptionInstance.BOOLEAN_VALUES,
 				value,
-				setter
+				setter::accept
 		);
 	}
 
