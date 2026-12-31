@@ -1,0 +1,67 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	// Loom adds the Minecraft and Fabric repositories itself.
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'TerraformersMC'
+				url = 'https://maven.terraformersmc.com/releases/'
+			}
+		}
+		filter {
+			includeGroup 'com.terraformersmc'
+		}
+	}
+}
+
+// Optional in-game checks: ./gradlew runClientGameTest
+fabricApi.configureTests {
+	createSourceSet = true
+	modId = 'popcord_freecam_test'
+	enableGameTests = false
+	enableClientGameTests = true
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Mod Menu is optional for players, so it is never bundled.
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	runtimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+}
+
+processResources {
+	def modVersion = project.version.toString()
+	inputs.property 'version', modVersion
+
+	filesMatching('fabric.mod.json') {
+		expand 'version': modVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+}
+
+jar {
+	from('LICENSE') {
+		rename { "${it}_popcord_freecam" }
+	}
+}

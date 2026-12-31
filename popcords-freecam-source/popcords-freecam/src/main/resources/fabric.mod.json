@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "popcord_freecam",
+  "version": "${version}",
+  "name": "Popcord's Freecam",
+  "description": "A smooth, customizable, client-side free camera.",
+  "authors": [
+    "Popcord"
+  ],
+  "license": "MIT",
+  "icon": "assets/popcord_freecam/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.popcord.freecam.PopcordFreecam"
+    ],
+    "modmenu": [
+      "com.popcord.freecam.integration.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "popcord_freecam.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.170.0"
+  },
+  "suggests": {
+    "modmenu": ">=21.0.0"
+  }
+}
